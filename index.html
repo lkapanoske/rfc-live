@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#041e42">
+  <meta name="description" content="RFC Live — a student-friendly view of Gonzaga RFC gym traffic and pool availability.">
+  <title>RFC Live | Gonzaga University</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="status"><span>9:41</span><span aria-label="Mobile status">▮▮▮　◉　▰</span></div>
+      <div class="brand-row">
+        <div class="brand-copy">
+          <div class="university">GONZAGA UNIVERSITY</div>
+          <div class="brand"><span>RFC</span><em>Live</em></div>
+          <h1 id="greeting">Good morning, Zags.</h1>
+        </div>
+        <div class="bulldog" aria-label="Gonzaga-inspired bulldog emblem">Z<span>G</span></div>
+      </div>
+      <div class="red-swoosh"></div>
+    </header>
+
+    <nav class="tabs" aria-label="Dashboard sections">
+      <button class="tab active" data-target="gym"><span class="tab-icon">Ⅱ━Ⅱ</span>Gym</button>
+      <button class="tab" data-target="pool"><span class="tab-icon">≋</span>Pool</button>
+      <button class="tab" data-target="trends"><span class="tab-icon">▂▅▇</span>Trends</button>
+    </nav>
+
+    <section class="card week-card" aria-labelledby="week-title">
+      <div class="card-heading"><div class="heading-left"><span class="calendar-icon">▦</span><h2 id="week-title">This Week at the RFC</h2></div><button class="text-button" id="week-toggle">View Full Week →</button></div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section class="card occupancy" id="gym" aria-labelledby="occupancy-title">
+      <div class="occupancy-top">
+        <div class="heading-left"><span class="pulse-icon">⌁</span><div><h2 id="occupancy-title">Gym Occupancy</h2><p>Estimated people inside</p></div></div>
+        <div class="peak-pill">✦ <span>Peak This Week:<br><strong>≈ 85 people</strong></span></div>
+      </div>
+      <div class="chart-layout">
+        <div class="estimate"><strong id="estimate">50–70</strong><span>throughout today</span></div>
+        <div class="chart-wrap"><div class="peak-label">Peak: ~85<br><b>6–7 PM</b></div><svg class="chart" viewBox="0 0 650 235" role="img" aria-label="Illustrative gym occupancy chart, busiest around 6 PM"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8da7c4" stop-opacity=".65"/><stop offset="1" stop-color="#8da7c4" stop-opacity=".08"/></linearGradient></defs><g class="gridlines"><path d="M45 20H635 M45 62H635 M45 104H635 M45 146H635 M45 188H635"/></g><path class="area" d="M45 150 C90 128 100 112 120 112 S180 125 205 130 S270 120 300 105 S360 68 390 65 S450 72 480 88 S550 125 590 142 L635 160 L635 188 L45 188Z"/><path class="line" d="M45 150 C90 128 100 112 120 112 S180 125 205 130 S270 120 300 105 S360 68 390 65 S450 72 480 88 S550 125 590 142 L635 160"/><path class="peak-line" d="M390 65V188"/><g class="dots"><circle cx="45" cy="150" r="6"/><circle cx="120" cy="112" r="6"/><circle cx="180" cy="101" r="6"/><circle cx="270" cy="130" r="6"/><circle cx="330" cy="105" r="6"/><circle cx="390" cy="65" r="6"/><circle cx="450" cy="62" r="6"/><circle cx="510" cy="85" r="6"/><circle cx="570" cy="125" r="6"/><circle cx="635" cy="160" r="6"/></g><circle class="peak-dot" cx="450" cy="62" r="10"/><g class="axis"><text x="5" y="193">0</text><text x="0" y="151">25</text><text x="0" y="109">50</text><text x="0" y="67">75</text><text x="0" y="25">100</text><text x="45" y="218">6AM</text><text x="165" y="218">10AM</text><text x="292" y="218">2PM</text><text x="435" y="218">6PM</text><text x="590" y="218">10PM</text></g></svg></div>
+      </div>
+      <div class="legend"><span><i class="quiet"></i>Quiet</span><span><i class="moderate"></i>Moderate</span><span><i class="busy"></i>Busy</span></div>
+    </section>
+
+    <section class="pool-card" id="pool" aria-labelledby="pool-title">
+      <div class="pool-top"><div class="heading-left"><span class="waves">≋</span><div><h2 id="pool-title">The Pool</h2><p>Rudolf Fitness Center Aquatics</p></div></div><a href="https://www.gonzaga.edu/student-life/health-well-being/rudolf-fitness-center/aquatics/pool-hours-schedule-rules" target="_blank" rel="noopener">View Pool Schedule →</a></div>
+      <div class="pool-bottom"><div class="lane-count"><strong id="lane-count">4 / 6</strong><span>Lanes Available</span></div><div class="lane-divider"></div><div class="lanes" id="lanes"></div></div>
+    </section>
+
+    <section class="card tip-card"><div class="tip-icon">♧</div><div class="tip-copy"><h2>RFC Tip</h2><p>The gym is typically less busy between<br class="desktop"> 9 AM – 12 PM.</p></div><div class="tip-divider"></div><div class="go-zags">Go Zags!</div><div class="campus-art" aria-hidden="true"></div></section>
+    <footer>RFC LIVE · GONZAGA UNIVERSITY <span>DEMO DATA — NOT LIVE RFC OCCUPANCY</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
