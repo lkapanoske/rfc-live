@@ -1,0 +1,231 @@
+/* RFC Live — shared styles for every page (index, gym, pool, trends).
+   Gonzaga navy / white / red. One file, no duplicated rules. */
+
+:root{
+  --navy:#041e42;--red:#c8102e;--ink:#092342;--muted:#617087;--paper:#fff;--pale:#edf1f7;
+  --quiet:#64afa5;--moderate:#ee963f;--busy:#c8102e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);font-family:Arial,Helvetica,sans-serif;color:var(--ink);padding:18px}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+
+.app-shell{max-width:1100px;margin:0 auto;background:var(--navy);border-radius:30px;overflow:hidden;padding:0 28px 24px;box-shadow:0 18px 55px #0005}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;color:#fff;margin:0 -28px;padding:20px 7% 25px;min-height:260px;overflow:hidden;
+  background:linear-gradient(90deg,rgba(4,23,47,.28),rgba(4,30,66,0) 65%),url('assets/header-gym.jpg') center 40%/cover no-repeat var(--navy)}
+.status{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:700;position:relative;z-index:1}
+.status-icons{display:flex;align-items:center;gap:9px}
+.status-icons svg{height:15px;width:auto;fill:#fff;display:block}
+.brand-row{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1;margin-top:25px}
+.brand-copy{min-width:0}
+.university{letter-spacing:5px;font-size:15px;font-weight:700}
+.brand{display:flex;align-items:center;gap:12px;line-height:.95;margin-top:6px;color:#fff;text-decoration:none;width:max-content;max-width:100%}
+.brand span{font-family:Georgia,serif;font-weight:900;font-size:clamp(76px,11vw,125px);letter-spacing:-7px}
+.brand em{font-family:'Brush Script MT','Segoe Script',cursive;font-size:clamp(65px,9vw,108px);font-weight:700;color:var(--red);font-style:italic;transform:rotate(-7deg);text-shadow:0 1px 0 #fff2}
+.hero h1{font-size:clamp(24px,3vw,37px);margin:6px 0 0;font-weight:700;letter-spacing:-.6px}
+.bulldog{display:block;flex:none;width:150px;height:auto}
+.red-swoosh{position:absolute;bottom:0;right:-2%;width:40%;height:42px;border-top:12px solid var(--red);border-radius:70% 0 0 0;transform:rotate(-5deg);pointer-events:none}
+
+/* ---------- Tabs (real links between pages) ---------- */
+.tabs{background:#fff;border-radius:50px;display:grid;grid-template-columns:repeat(3,1fr);padding:7px;margin:0 3.5% 20px;position:relative;z-index:2;box-shadow:0 4px 12px #0002}
+.tab{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--ink);font-weight:700;font-size:19px;padding:14px 8px;border-right:2px solid #d8deea;text-decoration:none;cursor:pointer;border-radius:0}
+.tab:last-child{border-right:0}
+.tab.active{background:var(--red);color:#fff;border-radius:40px;border-right-color:transparent}
+.tab .ico{width:26px;height:26px;flex:none}
+.tab:hover:not(.active){background:var(--pale);border-radius:40px}
+
+.ico{display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ico.solid{fill:currentColor;stroke:none}
+
+/* ---------- Cards ---------- */
+.card{background:var(--paper);border-radius:28px;padding:22px 25px;margin:16px 0;box-shadow:0 4px 15px #0002}
+.card-heading,.heading-left,.occupancy-top,.pool-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.heading-left{justify-content:flex-start;min-width:0}
+.card h2,.pool-card h2{font-family:Georgia,serif;font-size:clamp(23px,3vw,34px);margin:0;color:var(--ink)}
+.card-ico{width:40px;height:40px;flex:none;color:var(--ink)}
+.text-button{border:0;background:none;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;padding:6px 4px;font-family:inherit}
+.text-button:hover{text-decoration:underline}
+
+.btn{display:inline-block;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:30px;padding:12px 22px;font:700 15px Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#a40d27;border-color:#a40d27}
+.btn.outline{background:transparent;border-color:#fff;color:#fff}
+.btn.outline:hover{background:#ffffff26}
+
+.sample-tag{display:inline-block;vertical-align:middle;font-size:10px;letter-spacing:1px;font-weight:700;color:var(--red);background:#f9e3e8;border-radius:10px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.pool-card .sample-tag{background:#ffffff26;color:#fff}
+
+/* ---------- This week ---------- */
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:16px}
+.day{background:var(--pale);border-radius:17px;text-align:center;padding:14px 4px;font:16px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);cursor:pointer;border:0}
+.day:hover{background:#dde5f0}
+.day.selected{background:var(--red);color:#fff;box-shadow:0 5px 0 #a40d27}
+.day small{display:block;font-size:14px}
+.day .today{display:block;font-size:12px;font-weight:bold}
+.week-detail{margin-top:18px;overflow-x:auto}
+.week-detail table{width:100%;border-collapse:collapse;font-size:15px}
+.week-detail th{text-align:left;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:6px 10px;border-bottom:2px solid var(--pale)}
+.week-detail td{padding:11px 10px;border-bottom:1px solid var(--pale);white-space:nowrap}
+.week-detail tr.is-selected td{background:#f9e3e8;font-weight:700}
+.week-detail tr.is-selected td:first-child{border-radius:12px 0 0 12px}
+.week-detail tr.is-selected td:last-child{border-radius:0 12px 12px 0}
+.week-note{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+/* ---------- Gym occupancy ---------- */
+.occupancy{padding:22px 25px 16px}
+.pulse-icon{width:48px;height:48px;color:var(--red);flex:none}
+.occupancy-top p,.pool-card p{margin:4px 0 0;font-size:16px}
+.peak-pill{display:flex;align-items:center;gap:10px;background:#f9e3e8;color:var(--red);border-radius:24px;padding:10px 15px;font-size:19px;flex:none}
+.peak-pill span{color:var(--ink);font-size:14px}
+.peak-pill strong{font-size:18px}
+.chart-layout{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:8px;margin-top:12px}
+.estimate strong{display:block;font-size:clamp(42px,6vw,64px);letter-spacing:-3px;color:var(--navy)}
+.estimate span{font-size:17px}
+.chart-wrap{position:relative;padding-top:28px}
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.gridlines path{stroke:#dce2eb;stroke-width:1;fill:none}
+.area{fill:url(#area)}
+.line{fill:none;stroke:var(--navy);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.peak-line{stroke:var(--navy);stroke-dasharray:6 5;stroke-width:2}
+.dots circle{stroke:#fff;stroke-width:2}
+.dot-quiet{fill:var(--quiet)}.dot-moderate{fill:var(--moderate)}.dot-busy{fill:var(--busy)}
+.peak-dot{fill:#fff;stroke:var(--red);stroke-width:5}
+.axis{fill:var(--ink);font-size:14px}
+.axis .y{text-anchor:end}.axis .x{text-anchor:middle}
+.peak-label{position:absolute;top:0;background:var(--navy);color:#fff;padding:7px 15px;border-radius:14px;text-align:center;font-size:13px;z-index:1;transform:translateX(-50%);white-space:nowrap}
+.legend{display:flex;justify-content:center;gap:25px;font-size:15px;margin-top:5px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:13px;height:13px;border-radius:50%;display:inline-block}
+.quiet{background:var(--quiet)}.moderate{background:var(--moderate)}.busy{background:var(--busy)}
+.home-summary{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:12px;padding-bottom:6px}
+
+/* ---------- Pool ---------- */
+.pool-card{border-radius:28px;padding:22px 28px;margin:16px 0;background:linear-gradient(90deg,rgba(4,30,66,.55),rgba(4,30,66,0) 70%),url('assets/pool-water.jpg') center/cover no-repeat var(--navy);color:#fff;border:1px solid #ffffff99;box-shadow:0 4px 15px #0002}
+.pool-card h2{color:#fff}
+.pool-card p{color:#e8edf5}
+.waves{width:54px;height:54px;color:#fff;flex:none}
+.pool-top .btn,.pool-top a.btn{font-size:14px;padding:11px 17px}
+.pool-bottom{display:flex;align-items:center;gap:45px;margin-top:16px}
+.lane-count{flex:none;white-space:nowrap}
+.lane-count strong{display:block;font-size:clamp(58px,8vw,85px);line-height:1}
+.lane-count span{font-size:17px}
+.lane-divider{height:95px;border-left:2px solid #fff9;flex:none}
+.lanes{display:flex;gap:clamp(16px,4vw,48px);align-items:center;flex:1;justify-content:center;min-width:0}
+.lane{display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;font:700 16px Arial,Helvetica,sans-serif;background:none;border:0;padding:4px;border-radius:14px}
+button.lane{cursor:pointer}
+button.lane:hover .lane-dot{transform:scale(1.1)}
+.lane-dot{width:37px;height:37px;border-radius:50%;background:var(--red);border:3px solid var(--red);transition:transform .12s}
+.lane-dot.open{background:transparent;border-color:#fff}
+.pool-actions{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid #ffffff55}
+.pool-help{font-size:14px;margin:0!important}
+
+/* ---------- Trends ---------- */
+.trend-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+.trend-status{font-size:14px;color:var(--muted)}
+.trend-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.trend-stat{background:var(--pale);border-radius:17px;padding:14px 16px}
+.trend-stat small{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.trend-stat strong{display:block;font-size:20px;margin-top:4px;font-family:Georgia,serif}
+.bar{stroke:none}
+.bar-today{stroke:var(--navy);stroke-width:3}
+.bar-value{font-size:14px;font-weight:700;fill:var(--ink);text-anchor:middle}
+
+/* ---------- Tip ---------- */
+.tip-card{display:flex;align-items:center;gap:22px;min-height:130px;position:relative;overflow:hidden}
+.tip-icon{width:58px;height:58px;color:var(--red);flex:none}
+.tip-copy{flex:1;min-width:0}
+.tip-copy h2{font-family:Arial,sans-serif;color:var(--red);font-size:25px}
+.tip-copy p{font-size:17px;line-height:1.5;margin:7px 0 0}
+.tip-divider{height:90px;border-left:2px solid var(--red);flex:none}
+.go-zags{font-family:'Brush Script MT','Segoe Script',cursive;font-size:clamp(35px,5vw,58px);font-style:italic;color:var(--navy);padding:0 35px;white-space:nowrap;transform:rotate(-5deg)}
+.campus-art{width:95px;flex:none;align-self:stretch;margin:-22px -25px -22px 0;background:url('assets/campus.jpg') center/cover no-repeat;opacity:.75}
+
+footer{color:#b8c5d8;text-align:center;font-size:11px;letter-spacing:2px;padding:12px}
+footer span{display:block;margin-top:6px;color:#f0a8b5;letter-spacing:1px;font-size:10px}
+
+a:focus-visible,button:focus-visible{outline:3px solid #e7a6b2;outline-offset:3px}
+.pool-card a:focus-visible,.pool-card button:focus-visible,.hero a:focus-visible{outline-color:#fff}
+
+/* ---------- Tablet ---------- */
+@media(max-width:900px){
+  .chart-layout{grid-template-columns:170px 1fr}
+  .go-zags{padding:0 18px}
+  .pool-bottom{gap:28px}
+  .trend-stats{grid-template-columns:1fr}
+}
+
+/* ---------- Mobile ---------- */
+@media(max-width:700px){
+  body{padding:0}
+  .app-shell{border-radius:0;padding:0 12px 18px}
+  .hero{margin:0 -12px;padding:18px 6% 23px;min-height:215px}
+  .status{font-size:16px}
+  .brand-row{margin-top:20px}
+  .brand{gap:8px}
+  .brand span{font-size:min(72px,17.5vw);letter-spacing:-5px}
+  .brand em{font-size:min(64px,15.5vw)}
+  .university{font-size:11px;letter-spacing:3px}
+  .bulldog{width:min(88px,21vw)}
+  .hero h1{font-size:24px}
+  .tabs{margin:0 0 14px;padding:5px}
+  .tab{flex-direction:column;gap:4px;font-size:15px;padding:12px 3px}
+  .tab .ico{width:22px;height:22px}
+  .card{padding:17px 14px;border-radius:21px}
+  .card h2,.pool-card h2{font-size:22px}
+  .card-ico{width:30px;height:30px}
+  .text-button{font-size:13px}
+  .days{gap:5px}
+  .day{font-size:12px;padding:10px 1px;border-radius:12px}
+  .day small{font-size:11px}
+  .week-detail table{font-size:12px}
+  .week-detail td{padding:9px 6px}
+  .week-detail th{padding:6px}
+  .occupancy-top{align-items:flex-start}
+  .pulse-icon{width:34px;height:34px}
+  .occupancy-top p{font-size:13px}
+  .peak-pill{padding:8px;font-size:15px}
+  .peak-pill span{font-size:11px}
+  .peak-pill strong{font-size:14px}
+  .chart-layout{grid-template-columns:1fr;gap:0}
+  .estimate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .estimate strong{font-size:42px}
+  .estimate span{font-size:14px}
+  .chart-wrap{padding-top:25px}
+  .peak-label{font-size:10px;padding:6px 9px}
+  .axis{font-size:24px}
+  .bar-value{font-size:24px}
+  .legend{gap:13px;font-size:12px}
+  .pool-card{padding:17px 14px;border-radius:21px}
+  .waves{width:38px;height:38px}
+  .pool-card p{font-size:12px}
+  .pool-top{flex-wrap:wrap}
+  .pool-top .btn{font-size:11px;padding:9px 12px}
+  .pool-bottom{gap:14px}
+  .lane-count strong{font-size:46px}
+  .lane-count span{font-size:12px}
+  .lane-divider{height:70px}
+  .lanes{gap:clamp(4px,2vw,14px);justify-content:space-between}
+  .lane{font-size:13px;padding:2px}
+  .lane-dot{width:24px;height:24px;border-width:2px}
+  .tip-card{gap:12px;min-height:105px}
+  .tip-icon{width:40px;height:40px}
+  .tip-copy h2{font-size:20px}
+  .tip-copy p{font-size:12px}
+  .go-zags{font-size:30px;padding:0 4px}
+  .campus-art{width:45px;margin:-17px -14px -17px 0}
+  .tip-divider{height:65px}
+  .desktop{display:none}
+  .btn{font-size:14px;padding:11px 18px}
+}
+@media(max-width:380px){
+  .tab{font-size:13px}
+  .pool-bottom{flex-wrap:wrap;gap:12px}
+  .lane-divider{display:none}
+  .lanes{flex:1 0 100%;justify-content:space-around}
+  .lane-count strong{font-size:46px}
+  .tip-copy p{font-size:11px}
+  .go-zags{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
