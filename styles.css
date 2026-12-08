@@ -3,3 +3,37 @@
 /* Bulldog artwork cropped from the supplied RFC Live design reference. */
 .bulldog{font-size:0;background:url('assets/bulldog-reference.png') center/contain no-repeat;border:0;outline:0;text-shadow:none;border-radius:0}.bulldog span{display:none}
 @media(max-width:700px){.bulldog{font-size:0}}
+
+
+/* RFC LIVE — IMAGE FIXES */
+
+/* Keep the original navy header without duplicated branding */
+.hero {
+    background: #041E42 !important;
+}
+
+/* Use the exact Gonzaga bulldog image */
+.bulldog {
+    width: 175px !important;
+    height: 140px !important;
+    background-image: url("assets/bulldog-reference.png") !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Remove the pool image with the pre-rendered lane graphics */
+.pool-card {
+    background: #041E42 !important;
+}
+
+/* Keep the bulldog proportional on phones */
+@media (max-width: 700px) {
+    .bulldog {
+        width: 105px !important;
+        height: 90px !important;
+    }
+}
